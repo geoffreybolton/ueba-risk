@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sysmon schemaversion="4.82">
+  <EventFiltering>
+
+    <!-- ID 1: ProcessCreate (some useful ones) -->
+    <ProcessCreate onmatch="include">
+      <Image condition="end with">notepad.exe</Image>
+      <Image condition="end with">powershell.exe</Image>
+      <Image condition="end with">cmd.exe</Image>
+      <Image condition="end with">nslookup.exe</Image>
+      <ParentImage condition="end with">explorer.exe</ParentImage>
+    </ProcessCreate>
+
+    <!-- ID 3: NetworkConnect (a few that are common) -->
+    <NetworkConnect onmatch="include">
+      <Image condition="end with">powershell.exe</Image>
+      <Image condition="end with">cmd.exe</Image>
+      <Image condition="end with">nslookup.exe</Image>
+      <Image condition="end with">curl.exe</Image>
+    </NetworkConnect>
+
+    <!-- ID 10: ProcessAccess (classic LSASS check) -->
+    <ProcessAccess onmatch="include">
+      <TargetImage condition="end with">lsass.exe</TargetImage>
+    </ProcessAccess>
+
+    <!-- ID 22: DnsQuery (log all DNS queries) -->
+    <DnsQuery onmatch="exclude"/>
+  </EventFiltering>
+</Sysmon>

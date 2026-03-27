@@ -1,0 +1,4 @@
+pywin32>=306
+numpy>=1.26
+onnxruntime>=1.19; platform_system == 'Windows'
+pybloom_live>=4.0.0

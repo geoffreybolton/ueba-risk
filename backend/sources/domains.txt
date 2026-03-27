@@ -1,0 +1,2 @@
+malicious.example
+c2.badco.test
